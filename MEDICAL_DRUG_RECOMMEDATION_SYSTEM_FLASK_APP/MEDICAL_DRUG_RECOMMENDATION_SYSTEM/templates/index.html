@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthDiagnose Pro | Disease Prediction System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --danger: #ef233c;
+            --gray: #adb5bd;
+            --gray-dark: #495057;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: #f5f7ff;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--gray-dark);
+            font-weight: 400;
+        }
+        
+        form {
+            margin-bottom: 2rem;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            min-height: 120px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .symptoms-example {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(67, 97, 238, 0.2);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(67, 97, 238, 0.25);
+        }
+        
+        .btn i {
+            font-size: 1rem;
+        }
+        
+        .error {
+            background: rgba(239, 35, 60, 0.1);
+            color: var(--danger);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--danger);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .error i {
+            font-size: 1.25rem;
+        }
+        
+        .result {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .result-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .result-header i {
+            font-size: 1.5rem;
+        }
+        
+        .result-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .result-body {
+            padding: 1.5rem;
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .card-header i {
+            font-size: 1.25rem;
+        }
+        
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding-left: 2rem;
+        }
+        
+        .list-item {
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .list-item:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .medication-tag {
+            display: inline-block;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .diet-tag {
+            display: inline-block;
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+            }
+            
+            .result-header {
+                padding: 1rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>HealthDiagnose Pro</h1>
+            </div>
+            <p class="subtitle">Enter your symptoms to get a comprehensive health analysis</p>
+        </header>
+        
+        {% if error %}
+            <div class="error">
+                <i class="fas fa-exclamation-circle"></i>
+                <div>
+                    <strong>Error:</strong> {{ error }}
+                </div>
+            </div>
+        {% endif %}
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="symptoms">Describe Your Symptoms</label>
+                <textarea name="symptoms" id="symptoms" rows="3" placeholder="Enter multiple symptoms separated by commas..." required>{% if symptoms %}{{ symptoms }}{% endif %}</textarea>
+                <p class="symptoms-example">Example: itching, skin rash, headache, fever</p>
+            </div>
+            <button type="submit" class="btn">
+                <i class="fas fa-search"></i> Analyze Symptoms
+            </button>
+        </form>
+        
+        {% if predicted_disease %}
+        <div class="result">
+            <div class="result-header">
+                <i class="fas fa-diagnoses"></i>
+                <h2>Diagnosis Results</h2>
+            </div>
+            
+            <div class="result-body">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-disease"></i>
+                        <h3>Predicted Condition</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-item">
+                            <strong>{{ predicted_disease }}</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>Condition Overview</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-item">{{ description }}</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Recommended Precautions</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for precaution in precautions %}
+                            <div class="list-item">{{ precaution }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-pills"></i>
+                        <h3>Suggested Medications</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for medication in medications %}
+                            <span class="medication-tag">{{ medication }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-apple-alt"></i>
+                        <h3>Nutritional Recommendations</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for diet in diets %}
+                            <span class="diet-tag">{{ diet }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-running"></i>
+                        <h3>Lifestyle & Wellness Tips</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for workout in workouts %}
+                            <div class="list-item">{{ workout }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+        }
+        .error {
+            color: #e74c3c;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .item {
+            margin-left: 20px;
+        }
+        .symptoms-example {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Disease Prediction System</h1>
+        
+        {% if error %}
+            <div class="error">
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% endif %}
+        
+        <form method="POST">
+            <label for="symptoms">Enter your symptoms (comma separated):</label><br>
+            <textarea name="symptoms" id="symptoms" rows="3" required>{% if symptoms %}{{ symptoms }}{% endif %}</textarea>
+            <div class="symptoms-example">
+                Example: itching,skin_rash,nodal_skin_eruptions
+            </div>
+            <button type="submit">Predict Disease</button>
+        </form>
+        
+        {% if predicted_disease %}
+        <div class="result">
+            <div class="section">
+                <div class="section-title">================= Predicted Disease ============</div>
+                <div class="item">{{ predicted_disease }}</div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">================= Description ==================</div>
+                <div class="item">{{ description }}</div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">================= Precautions ==================</div>
+                {% for precaution in precautions %}
+                    <div class="item">{{ loop.index }} : {{ precaution }}</div>
+                {% endfor %}
+            </div>
+            
+            <div class="section">
+                <div class="section-title">================= Medications ==================</div>
+                {% for medication in medications %}
+                    <div class="item">{{ loop.index + precautions|length }} : {{ medication }}</div>
+                {% endfor %}
+            </div>
+            
+            <div class="section">
+                <div class="section-title">================= Workout ==================</div>
+                {% for workout in workouts %}
+                    <div class="item">{{ loop.index + precautions|length + medications|length }} : {{ workout }}</div>
+                {% endfor %}
+            </div>
+            
+            <div class="section">
+                <div class="section-title">================= Diets ==================</div>
+                {% for diet in diets %}
+                    <div class="item">{{ loop.index + precautions|length + medications|length + workouts|length }} : {{ diet }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html> -->
